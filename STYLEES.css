@@ -1,0 +1,281 @@
+/* --- Aturan Dasar dan Reset --- */
+:root {
+    --primary-color: #3498db; /* Warna aksen biru */
+    --secondary-color: #2c3e50; /* Warna teks/background gelap */
+    --light-color: #ecf0f1; /* Warna background terang (abu-abu muda) */
+    --text-color: #333;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #fff;
+    scroll-behavior: smooth;
+}
+
+.container {
+    width: 80%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+h1, h2 {
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+}
+
+/* --- Header & Navigasi --- */
+header {
+    background: #fff;
+    color: var(--secondary-color);
+    padding: 15px 0;
+    border-bottom: 3px solid var(--primary-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+nav a {
+    color: var(--secondary-color);
+    margin-left: 20px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+/* --- Bagian Hero (Perkenalan Utama) --- */
+.hero {
+    background: var(--light-color);
+    padding: 80px 0;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap-reverse; /* Gambar di kanan untuk desktop */
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 2;
+    min-width: 300px;
+}
+
+.hero-text h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 1.2em;
+}
+
+.highlight {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.hero-img {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+}
+
+.hero-img img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Bagian-Bagian Lain (Sections) --- */
+.section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.section.grey {
+    background: var(--light-color);
+}
+
+.section h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+.section h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--primary-color);
+    margin: 10px auto 0;
+}
+
+.section p {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+/* --- Skill List --- */
+.skills-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.skills-list li {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    margin: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Kontak --- */
+#contact .container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+#contact a {
+    display: inline-flex;
+    align-items: center;
+    background: var(--secondary-color);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#contact a:hover {
+    background: var(--primary-color);
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+#contact i {
+    margin-right: 8px;
+    font-size: 1.2em;
+}
+
+/* Catatan: Untuk ikon (i), Anda perlu menautkan library seperti Font Awesome di HTML Anda. */
+/* Jika Anda belum menautkannya, ikon mungkin tidak muncul, tetapi teks tautan akan berfungsi. */
+
+
+/* --- Footer --- */
+footer {
+    background: var(--secondary-color);
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* --- Media Queries (Responsif) --- */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+    }
+
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        margin-top: 10px;
+    }
+
+    nav a {
+        margin: 5px 10px;
+        display: inline-block;
+    }
+    
+    .hero {
+        padding: 50px 0;
+    }
+
+    .hero-box {
+        flex-direction: column; 
+        text-align: center;
+    }
+    
+    .hero-text h2 {
+        font-size: 2em;
+    }
+
+    .hero-img {
+        margin-bottom: 20px;
+    }
+
+    .section {
+        padding: 40px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .skills-list {
+        flex-direction: column;
+    }
+
+    .skills-list li {
+        width: 80%;
+        margin: 5px auto;
+    }
+}
